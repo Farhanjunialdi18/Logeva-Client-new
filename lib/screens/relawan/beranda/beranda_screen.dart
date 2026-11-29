@@ -28,6 +28,7 @@ import '../../../services/perangkat_service.dart';
 import '../../dashboard/dashboard_screen.dart';
 import '../info/info_posko_screen.dart';
 import '../../ringkasan/ringkasan_posko_screen.dart';
+import '../../../widgets/hp_belum_disiapkan_card.dart';
 import '../../../widgets/status_kirim_card.dart';
 
 class BerandaScreen extends StatefulWidget {
@@ -145,7 +146,10 @@ class _BerandaScreenState extends State<BerandaScreen> {
           if (PerangkatService.isAnggota) ...[
             const StatusKirimCard(),
             const SizedBox(height: 24),
-          ],
+          ] else
+            // HP belum disiapkan dari HP admin: jelaskan kenapa tidak ada
+            // tombol setor (dulu hilang tanpa penjelasan).
+            const HpBelumDisiapkanCard(),
 
           // ---- Ringkasan data ----
           Text('RINGKASAN DATA POSKO', style: AppTextStyles.label(p)),

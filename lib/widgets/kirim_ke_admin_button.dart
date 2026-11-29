@@ -22,6 +22,7 @@ import '../utils/app_snackbar.dart';
 import '../utils/waktu_wib.dart';
 import 'confirm_dialog.dart';
 import 'secondary_button.dart';
+import 'hp_belum_disiapkan_card.dart';
 
 class KirimKeAdminButton extends StatefulWidget {
   const KirimKeAdminButton({super.key});
@@ -92,7 +93,8 @@ class _KirimKeAdminButtonState extends State<KirimKeAdminButton> {
 
   @override
   Widget build(BuildContext context) {
-    if (!PerangkatService.isAnggota) return const SizedBox.shrink();
+    // HP belum disiapkan dari HP admin: keterangan singkat, bukan hilang diam-diam.
+    if (!PerangkatService.isAnggota) return const HpBelumDisiapkanCard(ringkas: true);
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: SecondaryButton(
